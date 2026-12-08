@@ -115,7 +115,10 @@ const highlightClass = computed(() => {
 const systems = computed(() => {
   if (layout.value === "ELYTE") {
     return systemStorage.getSistemas.filter(
-      (x) => x.label == "Partithura" || x.label == "Ramais",
+      (x) =>
+        x.label == "Partithura" ||
+        x.label == "Ramais" ||
+        x.label == "Qualidade",
     );
   }
   return systemStorage.getSistemas;
