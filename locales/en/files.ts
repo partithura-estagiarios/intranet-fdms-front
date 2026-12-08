@@ -20,4 +20,8 @@ export default {
   emptyFolderSubText: "Select a tab or browse the folders to view the PDFs",
   emptySubFolder: "No subfolders here",
   requiredField: "Required field",
+  copyNetworkPath: "Copy folder path",
+  networkPathCopied:
+    "Path copied! Open Windows Explorer (Win + E), paste the path into the address bar and press Enter.",
+  networkPathCopyError: "Could not copy the folder path",
 };

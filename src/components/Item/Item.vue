@@ -53,6 +53,23 @@
               >
                 {{ item.sublabel }}
               </q-item-label>
+
+              <q-item-label
+                v-if="getNetworkPath(item.link)"
+                caption
+                class="row items-center no-wrap"
+              >
+                {{ getNetworkPath(item.link)?.windows }}
+                <q-btn
+                  flat
+                  dense
+                  round
+                  size="sm"
+                  icon="content_copy"
+                  :title="t('files.copyNetworkPath')"
+                  @click.stop="copyNetworkPath(item.link)"
+                />
+              </q-item-label>
             </q-item-section>
           </q-item>
         </div>
@@ -67,9 +84,11 @@
 </template>
 
 <script setup lang="ts">
-import { useSystems } from "../../stores/system";
+import { copyToClipboard } from "quasar";
+import { getNetworkPath, useSystems } from "../../stores/system";
 
 const systemStorage = useSystems();
+const { t } = useI18n();
 const props = defineProps({
   sistema: {
     type: String,
@@ -94,6 +113,16 @@ const systems = computed(() => {
   }
   return systemStorage.getSistemas;
 });
+
+function copyNetworkPath(link: string) {
+  const path = getNetworkPath(link)?.windows;
+  if (!path) {
+    return;
+  }
+  copyToClipboard(path)
+    .then(() => infoNotify(t("files.networkPathCopied")))
+    .catch(() => negativeNotify(t("files.networkPathCopyError")));
+}
 
 onMounted(async () => {
   systemStorage.loadSystems(props.sistema);
