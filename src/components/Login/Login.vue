@@ -36,7 +36,7 @@
         <q-card-section vertical class="q-gutter-md" align="center">
           <img
             class="w-20"
-            :class="isCiron ? '' : 'w-25 h-25'"
+            :class="isFundimisa ? 'w-25 h-25' : ''"
             :src="logoSrc"
           />
 
@@ -70,7 +70,7 @@
 <script setup lang="ts">
 import { User, Auth } from "../../entities/login";
 import { useUsers } from "../../stores/user";
-import { BLUE_PALETTE, GRAY_PALETTE } from "./lib";
+import { BLUE_PALETTE, GRAY_PALETTE, RED_PALETTE } from "./lib";
 
 const router = useRouter();
 
@@ -79,16 +79,26 @@ const { t } = useI18n();
 
 const layout = computed(() => getLayout());
 const isCiron = computed(() => layout.value === "CIRON");
+const isElyte = computed(() => layout.value === "ELYTE");
+const isFundimisa = computed(() => !isCiron.value && !isElyte.value);
 
-const logoSrc = computed(() =>
-  isCiron.value ? "/ico/ICO_CIRON.avif" : "/ico/ICO_FUNDIMISA.avif",
-);
+const logoSrc = computed(() => {
+  if (isCiron.value) return "/ico/ICO_CIRON.avif";
+  if (isElyte.value) return "/ico/diamante_elyte.svg";
+  return "/ico/ICO_FUNDIMISA.avif";
+});
 
-const titleText = computed(() =>
-  isCiron.value ? "INTRANET CIRON" : "INTRANET FUNDIMISA",
-);
+const titleText = computed(() => {
+  if (isCiron.value) return "INTRANET CIRON";
+  if (isElyte.value) return "INTRANET ELYTE";
+  return "INTRANET FUNDIMISA";
+});
 
-const buttonColor = computed(() => (isCiron.value ? "orange-14" : "green-8"));
+const buttonColor = computed(() => {
+  if (isCiron.value) return "orange-14";
+  if (isElyte.value) return "elyte";
+  return "green-8";
+});
 
 const loginForm: User = reactive({
   labelEmail: "",
@@ -115,9 +125,17 @@ onMounted(() => {
   if (!canvas) return;
   const ctx = canvas.getContext("2d")!;
 
-  const ACTIVE_PALETTE = isCiron.value ? GRAY_PALETTE : BLUE_PALETTE;
+  const ACTIVE_PALETTE = isCiron.value
+    ? GRAY_PALETTE
+    : isElyte.value
+      ? RED_PALETTE
+      : BLUE_PALETTE;
 
-  canvas.style.backgroundColor = isCiron.value ? "#888584" : "#090f1a";
+  canvas.style.backgroundColor = isCiron.value
+    ? "#888584"
+    : isElyte.value
+      ? "#000000"
+      : "#090f1a";
 
   const COLS = 9;
   const ROWS = 7;

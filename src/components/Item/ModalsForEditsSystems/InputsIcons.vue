@@ -16,7 +16,8 @@
     <template #append>
       <q-icon
         name="add"
-        class="cursor-pointer color-custom hover-scale"
+        class="cursor-pointer hover-scale"
+        :class="getLayout() === 'ELYTE' ? 'text-elyte' : 'color-custom'"
         @click="enableList = !enableList"
       >
         <q-tooltip>{{ $t("action.selectIcon") || "Select Icon" }}</q-tooltip>

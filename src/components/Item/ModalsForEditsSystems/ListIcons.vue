@@ -52,10 +52,7 @@
               <div
                 :class="[
                   'icon-grid-item cursor-pointer flex justify-center items-center',
-                  props.selectedIcon === icon.name &&
-                    (isCiron
-                      ? 'icon-grid-item--active-ciron'
-                      : 'icon-grid-item--active'),
+                  props.selectedIcon === icon.name && activeIconClass,
                 ]"
                 @click="selectIcon(icon.name)"
               >
@@ -189,6 +186,11 @@ const customIconPath = ref("");
 
 const textoTraduzido = computed(() => t("title", locale.value));
 const isCiron = computed(() => getLayout() === "CIRON");
+const activeIconClass = computed(() => {
+  if (isCiron.value) return "icon-grid-item--active-ciron";
+  if (getLayout() === "ELYTE") return "icon-grid-item--active-elyte";
+  return "icon-grid-item--active";
+});
 
 const allIcons = computed(() => [
   ...predefinedIcons,
@@ -380,6 +382,13 @@ const onDialogHide = () => {
   transform: scale(1.04);
 }
 
+.icon-grid-item--active-elyte {
+  background: rgba(226, 23, 37, 0.08) !important;
+  border-color: #e21725 !important;
+  color: #e21725 !important;
+  box-shadow: 0 0 0 2px rgba(226, 23, 37, 0.15);
+  transform: scale(1.04);
+}
 .icon-grid-item--active-ciron {
   background: rgba(255, 87, 0, 0.08) !important;
   border-color: #ff5700 !important;

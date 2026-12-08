@@ -4,7 +4,6 @@
     clickable
     @click="modalCreateSystem"
     class="cursor-pointer position-icon"
-    v-if="layout != 'ELYTE'"
   >
     <q-tooltip anchor="center right" self="center left" :offset="[10, 10]">
       {{ $t("action.systemModuleOptions") }}
@@ -16,8 +15,6 @@
 <script setup lang="ts">
 import { useUsers } from "../../stores/user";
 import { useSystems } from "../../stores/system";
-
-const layout = computed(() => getLayout());
 
 const userStorage = useUsers();
 const systemStorage = useSystems();

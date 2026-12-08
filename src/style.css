@@ -82,10 +82,12 @@ button:focus-visible {
   }
 }
 
-.elyte-color {
+.elyte-color,
+.bg-elyte {
   background-color: hsl(355.86deg 81.53% 48.82%);
 }
-.elyte-text {
+.elyte-text,
+.text-elyte {
   color: hsl(355.86deg 81.53% 48.82%);
 }
 .custom-color {
