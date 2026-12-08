@@ -6,7 +6,7 @@
     <div v-for="item in systems" :key="item.system_id">
       <q-item
         :clickable="!systemStorage.getBadgeExclusion"
-        @click="systemStorage.goToRoute(item.link)"
+        @click="openItem(item.link)"
       >
         <q-item-section class="border-radius-inherit">
           <q-avatar
@@ -113,6 +113,11 @@ const systems = computed(() => {
   }
   return systemStorage.getSistemas;
 });
+
+function openItem(link: string) {
+  systemStorage.goToRoute(link);
+  copyNetworkPath(link);
+}
 
 function copyNetworkPath(link: string) {
   const path = getNetworkPath(link)?.windows;
