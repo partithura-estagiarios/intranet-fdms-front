@@ -30,7 +30,12 @@
             </q-badge>
             <q-icon
               :name="item.icon"
-              :class="[accentClass, 'icon-partithura', 'q-py-md']"
+              :class="[
+                accentClass,
+                'icon-partithura',
+                'q-py-md',
+                { 'elyte-icon': layout === 'ELYTE' },
+              ]"
             />
           </q-avatar>
         </q-item-section>
@@ -80,12 +85,16 @@ const props = defineProps({
 const layout = computed(() => getLayout());
 
 const accentClass = computed(() =>
-  layout.value === "CIRON" ? "text-black" : "custom-color-label",
+  ["CIRON", "ELYTE"].includes(layout.value)
+    ? "text-black"
+    : "custom-color-label",
 );
 
-const highlightClass = computed(() =>
-  layout.value === "CIRON" ? "text-orange-14" : "text-green",
-);
+const highlightClass = computed(() => {
+  if (layout.value === "CIRON") return "text-orange-14";
+  if (layout.value === "ELYTE") return "elyte-text";
+  return "text-green";
+});
 const systems = computed(() => {
   if (layout.value === "ELYTE") {
     return systemStorage.getSistemas.filter(
@@ -106,6 +115,9 @@ onMounted(async () => {
 }
 .custom-color-label {
   color: rgb(31, 73, 125);
+}
+.elyte-icon {
+  filter: brightness(0);
 }
 .font-custom {
   font-family: Fira Sans;

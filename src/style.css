@@ -85,6 +85,9 @@ button:focus-visible {
 .elyte-color {
   background-color: hsl(355.86deg 81.53% 48.82%);
 }
+.elyte-text {
+  color: hsl(355.86deg 81.53% 48.82%);
+}
 .custom-color {
   background-color: rgb(31, 73, 125);
 }
