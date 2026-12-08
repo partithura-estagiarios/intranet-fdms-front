@@ -63,7 +63,12 @@ const toolbarClass = computed(() => [
 ]);
 
 function tabClass(itemName: string) {
-  if (`/${itemName}` !== router.currentRoute.value.path) return;
+  const isElyte = layout.value === "ELYTE";
+  if (`/${itemName}` !== router.currentRoute.value.path) {
+    return isElyte ? "elyte-text" : undefined;
+  }
+
+  if (isElyte) return "elyte-text bg-white rounded-borders";
 
   return layout.value === "CIRON"
     ? "text-orange-14 bg-white rounded-borders"

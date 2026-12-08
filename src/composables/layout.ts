@@ -1,7 +1,7 @@
 export const layoutsColors: Record<string, string> = {
   CIRON: "bg-black",
   FUNDIMISA: "custom-color",
-  ELYTE: "elyte-color",
+  ELYTE: "bg-black",
 };
 
 export const faviconIcons: Record<string, string> = {
