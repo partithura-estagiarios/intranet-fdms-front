@@ -21,7 +21,7 @@ export default {
     "Selecione uma aba ou navegue nas pastas para ver os PDFs",
   emptySubFolder: "Nenhuma subpasta aqui",
   requiredField: "Campo obrigatório",
-  copyNetworkPath: "Copiar caminho da pasta",
+  copyNetworkPath: "Copiar endereço da pasta",
   networkPathCopied:
     "Caminho copiado! Abra o Windows Explorer (Win + E), cole o caminho na barra de endereço e pressione Enter.",
   networkPathCopyError: "Não foi possível copiar o caminho da pasta",

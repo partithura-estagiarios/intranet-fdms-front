@@ -52,23 +52,21 @@
                 :class="[highlightClass, 'text-bold', 'text-h5', 'font-custom']"
               >
                 {{ item.sublabel }}
-              </q-item-label>
-
-              <q-item-label
-                v-if="getNetworkPath(item.link)"
-                caption
-                class="row items-center no-wrap"
-              >
-                {{ getNetworkPath(item.link)?.windows }}
                 <q-btn
+                  v-if="getNetworkPath(item.link)"
                   flat
-                  dense
                   round
-                  size="sm"
+                  dense
+                  size="md"
                   icon="content_copy"
-                  :title="t('files.copyNetworkPath')"
+                  :class="highlightClass"
                   @click.stop="copyNetworkPath(item.link)"
-                />
+                >
+                  <q-tooltip>
+                    {{ t("files.copyNetworkPath") }}:
+                    {{ getNetworkPath(item.link)?.windows }}
+                  </q-tooltip>
+                </q-btn>
               </q-item-label>
             </q-item-section>
           </q-item>
