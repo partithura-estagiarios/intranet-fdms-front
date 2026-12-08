@@ -25,6 +25,20 @@ interface InputSystem {
   link: string;
 }
 
+export function getNetworkPath(link: string) {
+  if (!/^(file:|\\\\|\/\/)/i.test(link)) {
+    return null;
+  }
+  const path = link
+    .replace(/^file:/i, "")
+    .replace(/\\/g, "/")
+    .replace(/^\/+/, "");
+  return {
+    href: `file://///${path}`,
+    windows: `\\\\${path.replace(/\//g, "\\")}`,
+  };
+}
+
 export const useSystems = defineStore(id, {
   state: (): State => ({
     sistemas: [],
@@ -47,6 +61,10 @@ export const useSystems = defineStore(id, {
       const systemStorage = useSystems();
       if (/^https?:\/\//.test(rout)) {
         return window.open(`${rout}`);
+      }
+      const networkPath = getNetworkPath(rout);
+      if (networkPath) {
+        return window.open(networkPath.href);
       }
       if (rout.includes("contatoCeo")) {
         return (systemStorage.openModalCeo = true);

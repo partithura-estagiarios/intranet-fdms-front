@@ -6,7 +6,7 @@
     <div v-for="item in systems" :key="item.system_id">
       <q-item
         :clickable="!systemStorage.getBadgeExclusion"
-        @click="systemStorage.goToRoute(item.link)"
+        @click="openItem(item.link)"
       >
         <q-item-section class="border-radius-inherit">
           <q-avatar
@@ -52,6 +52,21 @@
                 :class="[highlightClass, 'text-bold', 'text-h5', 'font-custom']"
               >
                 {{ item.sublabel }}
+                <q-btn
+                  v-if="getNetworkPath(item.link)"
+                  flat
+                  round
+                  dense
+                  size="md"
+                  icon="content_copy"
+                  :class="highlightClass"
+                  @click.stop="copyNetworkPath(item.link)"
+                >
+                  <q-tooltip>
+                    {{ t("files.copyNetworkPath") }}:
+                    {{ getNetworkPath(item.link)?.windows }}
+                  </q-tooltip>
+                </q-btn>
               </q-item-label>
             </q-item-section>
           </q-item>
@@ -67,9 +82,11 @@
 </template>
 
 <script setup lang="ts">
-import { useSystems } from "../../stores/system";
+import { copyToClipboard } from "quasar";
+import { getNetworkPath, useSystems } from "../../stores/system";
 
 const systemStorage = useSystems();
+const { t } = useI18n();
 const props = defineProps({
   sistema: {
     type: String,
@@ -94,6 +111,21 @@ const systems = computed(() => {
   }
   return systemStorage.getSistemas;
 });
+
+function openItem(link: string) {
+  systemStorage.goToRoute(link);
+  copyNetworkPath(link);
+}
+
+function copyNetworkPath(link: string) {
+  const path = getNetworkPath(link)?.windows;
+  if (!path) {
+    return;
+  }
+  copyToClipboard(path)
+    .then(() => infoNotify(t("files.networkPathCopied")))
+    .catch(() => negativeNotify(t("files.networkPathCopyError")));
+}
 
 onMounted(async () => {
   systemStorage.loadSystems(props.sistema);
