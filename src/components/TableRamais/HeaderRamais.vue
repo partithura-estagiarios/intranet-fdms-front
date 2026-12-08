@@ -55,9 +55,11 @@ async function searchRamalInBack() {
 
 const layout = computed(() => getLayout());
 
-const buttonColor = computed(() =>
-  layout.value === "CIRON" ? "bg-orange-14" : "bg-green",
-);
+const buttonColor = computed(() => {
+  if (layout.value === "CIRON") return "bg-orange-14";
+  if (layout.value === "ELYTE") return "bg-elyte";
+  return "bg-green";
+});
 </script>
 <style scoped>
 .font-custom {

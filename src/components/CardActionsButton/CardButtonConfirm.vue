@@ -15,7 +15,9 @@
 <script setup lang="ts">
 const layout = computed(() => getLayout());
 
-const buttonColor = computed(() =>
-  layout.value === "CIRON" ? "orange-14" : "green",
-);
+const buttonColor = computed(() => {
+  if (layout.value === "CIRON") return "orange-14";
+  if (layout.value === "ELYTE") return "elyte";
+  return "green";
+});
 </script>

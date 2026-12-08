@@ -54,10 +54,7 @@
             {{ labelDefinite.sector }}
           </q-card-section>
         </div>
-        <q-card-actions
-          align="right"
-          :class="['font-custom', isCiron ? 'text-orange-14' : 'text-green-8']"
-        >
+        <q-card-actions align="right" :class="['font-custom', actionsColor]">
           <q-btn flat :label="$t('formRamal.confirm')" type="submit" />
         </q-card-actions>
       </q-form>
@@ -104,6 +101,11 @@ const labelDefinite = computed(() => {
 const layout = computed(() => getLayout());
 
 const isCiron = computed(() => layout.value === "CIRON");
+const actionsColor = computed(() => {
+  if (isCiron.value) return "text-orange-14";
+  if (layout.value === "ELYTE") return "text-elyte";
+  return "text-green-8";
+});
 
 const optionRamal = async () => {
   switch (props.option) {
